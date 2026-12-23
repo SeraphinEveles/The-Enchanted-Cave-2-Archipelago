@@ -1,0 +1,17 @@
+The Enchanted Cave 2 - Archipelago world
+Changelog for 1.0.x
+
+1.0.0
+- First release.
+- Artifact chest checks, split over nine sections of the cave.
+- Stat crystal checks, split over the same sections.
+- Checks for reaching each shop floor.
+- 98 artifacts and random stat crystals in the item pool.
+- Progressive Shop Unlock: opens the stairs below the next shop floor and the shortcut to that shop.
+- Taking locked stairs ends the run as a normal escape.
+- Artifact chests give gold or a potion once their section has no checks left.
+- Crystals keep appearing in any section that still has crystal checks.
+- Crystal Frequency option.
+- Progressive Equipment option, by gear slot.
+- Goals: reach floor 100, or defeat the final boss and open its chest.
+- Items received during a run are given again after dying.
