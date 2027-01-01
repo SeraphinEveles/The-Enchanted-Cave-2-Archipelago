@@ -1,0 +1,8 @@
+The Enchanted Cave 2 - Archipelago world
+Changelog for 1.1.x
+
+1.1.0
+- Floors 41-60 have twice as many artifact chest and crystal checks as the other sections, since they cover twice as many
+  floors. The total is unchanged.
+- The client reads how many checks each section has from the seed, so seeds made with 1.0 still work.
+- New PopTracker pack.

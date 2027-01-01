@@ -3,7 +3,7 @@
 ## What is a check?
 
 - **Artifact chests.** Each section of the cave has its own share of the chest checks: floors 1-10, 11-20, 21-30, 31-40,
-  41-60, 61-70, 71-80, 81-90 and 91-100. Within a section they are counted in the order you open them, in any run. When a
+  41-60, 61-70, 71-80, 81-90 and 91-100. Floors 41-60 get a double share. Within a section they are counted in the order you open them, in any run. When a
   section has none left, its artifact chests give gold (10 times the
   floor number) or a potion.
 - **Stat crystals**, if turned on. They are shared out over the same sections. While a section has crystal checks left, its

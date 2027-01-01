@@ -4,13 +4,13 @@ An [Archipelago](https://archipelago.gg) multiworld implementation for **The Enc
 changes the game in memory while it runs, so no game files are edited and nothing is installed into the game. Closing the game
 removes every change.
 
-**Version 1.0.** Please report any problems as issues.
+**Version 1.1.** Please report any problems as issues.
 Tested with Archipelago 0.6.8 and the 64-bit Windows version of the game from Steam.
 
 ## What is randomized
 
-The cave is split into nine sections: floors 1-10, 11-20, 21-30, 31-40, 41-60, 61-70, 71-80, 81-90 and 91-100. Checks are
-counted within a section, in the order you find them, in any run.
+The cave is split into nine sections: floors 1-10, 11-20, 21-30, 31-40, 41-60, 61-70, 71-80, 81-90 and 91-100. Floors 41-60
+get twice as many checks as the others. Checks are counted within a section, in the order you find them, in any run.
 
 **Checks**
 
@@ -47,7 +47,7 @@ The YAML is in `examples/The Enchanted Cave 2.yaml`, and a player guide is in `t
 - Archipelago 0.6.4 or newer.
 - The Enchanted Cave 2 from Steam, on Windows. The client checks the game's build and stops if it isn't the one it knows.
 
-This project contains no game files.
+The apworld contains no game files.
 
 ## Install
 
@@ -72,6 +72,19 @@ Client commands: `/cave` shows your progress in each section, and `/bind` links 
 If the client can't attach to the game, your antivirus may be blocking it, because it changes the memory of another program. If
 the game runs as administrator, Archipelago has to as well.
 
+## Tracker
+
+There is a tracker for [PopTracker](https://poptracker.github.io) (0.31 or newer) with automatic tracking. It shows every
+artifact by gear slot, which floor sections are open, and how many chest, crystal and shop floor checks each one has left.
+It works with seeds from version 1.0 of the apworld too.
+
+1. Download `tec2-poptracker.zip` from the newest tracker release on the
+   [releases page](https://github.com/SeraphinEveles/The-Enchanted-Cave-2-Archipelago/releases) and put it in PopTracker's
+   `packs` folder.
+2. Load the pack, click "AP" at the top and connect with your slot name.
+
+PopTracker offers new versions of the pack when you load it.
+
 ## Build the .apworld
 
 Put the `tec2` folder in the `worlds/` folder of an Archipelago source install and use the Launcher's "Build APWorlds" tool.
@@ -86,14 +99,14 @@ See the `changelog/` folder.
 ## AI disclosure
 
 This project was made with the help of AI. The Claude AI assistant by Anthropic helped analyze the game and write the world,
-the client, the documentation and the changelogs. The work was directed, tested in the game and approved by the project
+the client, the tracker, the documentation and the changelogs. The work was directed, tested in the game and approved by the project
 owner. Not every option has been tested on every setup, so please report problems as issues.
 
 ## License
 
 The code and documentation in this repository are released under the [MIT License](LICENSE). The license covers only the work
-in this repository. It does not cover the game or anything from it, and none of that is included: The Enchanted Cave 2 belongs
-to Dustin Auxier.
+in this repository. It does not cover the game or anything from it, such as the pictures in the tracker pack: The Enchanted
+Cave 2 belongs to Dustin Auxier.
 
 ## Notes
 

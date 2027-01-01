@@ -73,9 +73,10 @@ def floor_name(floor: int) -> str:
 
 
 def per_section(total: int) -> list[int]:
-    """Spread checks evenly over the sections. Any left over go to the earliest sections."""
-    each, extra = divmod(total, len(SECTIONS))
-    return [each + (section < extra) for section in range(len(SECTIONS))]
+    """Spread checks evenly over every ten floors, so 41-60 gets a double share. Any left over go to the earliest floors."""
+    each, extra = divmod(total, 10)
+    shares = [each + (ten < extra) for ten in range(10)]
+    return [sum(shares[first // 10:last // 10]) for first, last in SECTIONS]
 
 
 LOCATION_IDS = {chest_name(s, n): chest_id(s, n)

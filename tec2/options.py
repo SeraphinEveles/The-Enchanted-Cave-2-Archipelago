@@ -20,8 +20,9 @@ class Goal(Choice):
 class ArtifactChests(Range):
     """How many artifact chests are checks. The same number of artifacts goes into the item pool.
 
-    They are split evenly between the nine sections of the cave: floors 1-10, 11-20, 21-30, 31-40, 41-60, 61-70, 71-80,
-    81-90 and 91-100. Within a section, chests are counted in the order you open them, in any run.
+    They are split between the nine sections of the cave: floors 1-10, 11-20, 21-30, 31-40, 41-60, 61-70, 71-80, 81-90
+    and 91-100. Floors 41-60 get twice as many as the others. Within a section, chests are counted in the order you open
+    them, in any run.
     An artifact chest never gives you an artifact directly. Once a section's checks are used up, its artifact chests give
     gold (10 times the floor number) or a potion.
     At 98, every artifact is in the pool. Lower numbers use a random selection.
@@ -36,7 +37,7 @@ class StatCrystals(Range):
     """How many stat crystals are checks. The same number of random crystals goes into the item pool: HP, MP, Attack,
     Defense, Magic or Skill.
 
-    They are split evenly between the same nine sections as the artifact chests. While a section has crystal checks left,
+    They are split between the sections in the same way as the artifact chests. While a section has crystal checks left,
     its crystals send a check instead of raising a stat, and they keep appearing there however deep you have been.
     After that, crystals work as they normally do. 0 leaves crystals alone.
     """

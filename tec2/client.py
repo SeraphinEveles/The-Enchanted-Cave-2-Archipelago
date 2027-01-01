@@ -11,7 +11,7 @@ from NetUtils import ClientStatus
 
 from .game import Game, GameClosed, GameError
 from .names import BASE_ID, CRYSTAL_IDS, FLOOR_BASE, GAME, GOLD, GOLD_AMOUNT, ITEM_IDS, PROGRESSIVE_IDS, SECTIONS, \
-    SHOP_FLOORS, UNLOCK, chest_id, crystal_id, per_section
+    PER_SECTION_MAX, SHOP_FLOORS, UNLOCK, chest_id, crystal_id
 from .options import Goal
 
 POLL_SECONDS = 0.1
@@ -58,6 +58,7 @@ class EC2Context(CommonContext):
         super().__init__(server_address, password)
         self.link: Optional[Game] = None
         self.slot_data: dict[str, Any] = {}
+        self.seed_locations: set[int] = set()  # kept while disconnected, so chests stay checks
         self.room_seed = ""
         self.force_bind = False
         self.found: set[int] = set()  # every check found while this client has been open
@@ -77,6 +78,7 @@ class EC2Context(CommonContext):
             self.room_seed = args["seed_name"]
         elif cmd == "Connected":
             self.slot_data = args["slot_data"]
+            self.seed_locations = {*args["missing_locations"], *args["checked_locations"]}
             self.resend = True
 
     def make_gui(self):
@@ -117,15 +119,20 @@ class EC2Context(CommonContext):
             for section, (first, last) in enumerate(SECTIONS):
                 parts = []
                 for kind in KINDS:
-                    total = per_section(self.slot_data[kind.option])[section]
-                    done = sum(kind.location(section, n) in self.checked_locations for n in range(1, total + 1))
-                    if total:
-                        parts.append(f"{done}/{total} {kind.label}")
+                    locations = self.section_locations(kind, section)
+                    done = sum(loc in self.checked_locations for loc in locations)
+                    if locations:
+                        parts.append(f"{done}/{len(locations)} {kind.label}")
                 state = "" if section <= self.unlocks else " (locked)"
                 lines.append(f"Floors {first}-{last}: {', '.join(parts)}{state}")
             return "\n".join(lines)
         except GameClosed:
             return "The game isn't running."
+
+    def section_locations(self, kind: Kind, section: int) -> list[int]:
+        """A section's checks, in order. Read from the seed itself, as older versions spread them differently."""
+        return [loc for loc in (kind.location(section, n) for n in range(1, PER_SECTION_MAX + 1))
+                if loc in self.seed_locations]
 
     async def tick(self) -> None:
         """One pass of keeping the game and the server in step."""
@@ -150,8 +157,8 @@ class EC2Context(CommonContext):
         # How many of each kind may be found in each section before they stop being checks
         left: dict[tuple[Kind, int], list[int]] = {}
         for kind in KINDS:
-            for section, total in enumerate(per_section(self.slot_data[kind.option])):
-                locations = [loc for loc in (kind.location(section, n) for n in range(1, total + 1))
+            for section in range(len(SECTIONS)):
+                locations = [loc for loc in self.section_locations(kind, section)
                              if loc not in self.checked_locations and loc not in self.found]
                 left[kind, section] = locations
                 game.set(kind.cap, game.get(kind.consumed, section) + len(locations), section)

@@ -1,6 +1,7 @@
 from test.bases import WorldTestBase
 
-from ..names import GAME, SECTIONS, SHOP_FLOORS, UNLOCK, PROGRESSIVE, chest_name, per_section, floor_name
+from ..names import GAME, PER_SECTION_MAX, SECTIONS, SHOP_FLOORS, UNLOCK, PROGRESSIVE, \
+    chest_name, per_section, floor_name
 
 
 class EC2TestBase(WorldTestBase):
@@ -27,7 +28,14 @@ class TestFewChests(EC2TestBase):
 
     def test_spread(self) -> None:
         self.assertEqual(len(self.multiworld.itempool), 38)
-        self.assertEqual(per_section(30), [4, 4, 4, 3, 3, 3, 3, 3, 3])
+        self.assertEqual(per_section(30), [3, 3, 3, 3, 6, 3, 3, 3, 3])
+        self.assertEqual(per_section(98), [10, 10, 10, 10, 20, 10, 10, 9, 9])
+
+    def test_every_total_is_kept(self) -> None:
+        for total in range(181):
+            counts = per_section(total)
+            self.assertEqual(sum(counts), total)
+            self.assertLessEqual(max(counts), PER_SECTION_MAX)
 
 
 class TestProgressive(EC2TestBase):
