@@ -1,9 +1,9 @@
 {
   "versions": [
     {
-      "package_version": "1.0.0",
-      "download_url": "https://github.com/SeraphinEveles/The-Enchanted-Cave-2-Archipelago/releases/download/pt1.0.0/tec2-poptracker.zip",
-      "sha256": "56a4f98e55a4aad357761691ea0c9738647d60132ae6b460c7827b6233d8393c",
+      "package_version": "1.1.0",
+      "download_url": "https://github.com/SeraphinEveles/The-Enchanted-Cave-2-Archipelago/releases/download/pt1.1/tec2-poptracker.zip",
+      "sha256": "cbca91a5fb8dee67e1ae94094f36ba402466f8ca22513aa48923c0cea986426e",
       "changelog": [
         "First release."
       ]
